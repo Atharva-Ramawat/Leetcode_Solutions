@@ -10,33 +10,28 @@
  */
 class Solution {
     public ListNode swapPairs(ListNode head) {
-        // A dummy node simplifies handling the head, which will change.
-        ListNode dummy = new ListNode(0);
-        dummy.next = head;
-
-        // 'prev' points to the node right before the pair to be swapped.
-        ListNode prev = dummy;
-        // 'current' points to the first node of the pair.
-        ListNode current = head;
-
-        // Loop as long as there's a complete pair to swap.
-        while (current != null && current.next != null) {
-            // 1. Identify the nodes to be swapped and the rest of the list.
-            ListNode firstNode = current;
-            ListNode secondNode = current.next;
-            ListNode restOfList = secondNode.next;
-
-            // 2. Perform the swap by rewiring pointers.
-            prev.next = secondNode;   // Previous part now points to the second node.
-            secondNode.next = firstNode; // Second node points back to the first.
-            firstNode.next = restOfList; // First node points to the rest of the list.
-
-            // 3. Move pointers forward for the next iteration.
-            prev = firstNode;      // The new 'prev' is the tail of the pair we just swapped.
-            current = restOfList; // The new 'current' is the start of the next pair.
+        if (head == null || head.next == null) {
+            return head;
         }
 
-        // The dummy's next pointer now correctly points to the new head.
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        
+        ListNode prev = dummy;
+        while (prev.next != null && prev.next.next != null) {
+            
+            ListNode first = prev.next;
+            ListNode second = prev.next.next;
+            
+            first.next = second.next;
+            
+            second.next = first;
+            
+            prev.next = second;
+            
+            prev = first;
+        }
+
         return dummy.next;
     }
 }
