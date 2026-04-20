@@ -1,17 +1,13 @@
 class Solution {
     public int[] getConcatenation(int[] nums) {
-        int []ans =new int[2*(nums.length)];
-        int j = 0;
-        for(int i=0;i < ans.length;i++){
-            if(j < nums.length){
-                ans[i] = nums[j];
-                j++;
-            }else{
-                j=0;
-                ans[i] = nums[j];
-                j++;
-            }
+        int n = nums.length;
+        int[] dp = new int[2 * n]; 
+
+        for (int i = 0; i < n; i++) { 
+            dp[i] = nums[i];        
+            dp[i + n] = nums[i];    
         }
-        return ans;
+        
+        return dp;
     }
 }
