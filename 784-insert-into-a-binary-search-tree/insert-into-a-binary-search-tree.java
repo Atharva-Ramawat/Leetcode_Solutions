@@ -18,14 +18,7 @@ class Solution {
         if(root == null){
             return new TreeNode(val);
         }
-        if(root.left == null && root.right == null){
-            if (root.val > val){
-                root.left = new TreeNode(val);
-            }
-            if (root.val < val){
-                root.right = new TreeNode(val);
-            }
-        }
+        
         if (root.val > val){
             root.left = insertIntoBST(root.left,val);
         }
